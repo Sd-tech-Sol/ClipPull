@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.553
+Guide 1. Obtenir ClipPull, et vérifier que le fichier est le bon.
+
+00:00:05.453 --> 00:00:11.116
+Sur la page Releases, télécharge ClipPull.exe, et le petit fichier de somme de contrôle à côté.
+
+00:00:12.016 --> 00:00:19.257
+Dans PowerShell, calcule le SHA-256 du fichier et compare-le à la somme publiée. Les deux doivent être identiques.
+
+00:00:20.550 --> 00:00:28.636
+Ensuite, place ClipPull où tu veux et double-clique-le. Il n'y a pas d'installateur. Le fichier n'est pas encore signé, donc Windows peut te demander de confirmer.
+

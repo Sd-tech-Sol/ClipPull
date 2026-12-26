@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.553
+Guide one. Get ClipPull, and check that the file is the right one.
+
+00:00:05.453 --> 00:00:11.116
+On the Releases page, download ClipPull.exe, and the small checksum file next to it.
+
+00:00:12.016 --> 00:00:19.257
+In PowerShell, compute the file's SHA-256, and compare it with the published checksum. They must be the same.
+
+00:00:20.550 --> 00:00:28.636
+Then put ClipPull anywhere and double-click it. There is no installer. The build is not signed yet, so Windows may ask you to confirm.
+

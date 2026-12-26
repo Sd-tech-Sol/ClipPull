@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:06.909
+ClipPull est une application Windows portable. Colle des liens, choisis un format et télécharge, avec yt-dlp qui fait le travail.
+
+00:00:07.809 --> 00:00:12.485
+Colle un lien ou plusieurs. ClipPull les liste et retire les doublons.
+
+00:00:15.809 --> 00:00:23.459
+Choisis vidéo, M4A ou MP3, et une qualité : auto, meilleure, 1080p, 720p, 480p ou petit fichier.
+
+00:00:25.809 --> 00:00:31.077
+Télécharger tout. Les liens passent un après l'autre, avec la vitesse et le temps restant pour chacun.
+
+00:00:36.809 --> 00:00:39.826
+Quand c'est fini, les fichiers sont dans ton dossier Téléchargements.
+
+00:00:41.309 --> 00:00:46.753
+Les paramètres gardent le reste : sous-titres, limite des listes de lecture, historique et session de navigateur au besoin.
+
+00:00:49.309 --> 00:00:53.290
+L'interface est en anglais et en français, et elle change tout de suite.
+
+00:00:57.309 --> 00:01:06.445
+Pas de compte et pas de télémétrie. yt-dlp et FFmpeg viennent de leurs versions officielles, et chaque fichier est vérifié par SHA-256 avant d'être installé.
+
+00:01:07.345 --> 00:01:15.257
+ClipPull. Libre et gratuit. Télécharge seulement ce que tu as le droit de garder, et respecte le droit d'auteur et les conditions des services.
+

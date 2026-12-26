@@ -1,6 +1,51 @@
+<div align="center">
+
+<img src="docs/images/logo.svg" width="96" alt="Logo de ClipPull">
+
 # ClipPull
 
-*Read this in [English](README.md).*
+### Colle des liens. Choisis un format. Télécharge.
+
+Une application Windows portable construite sur yt-dlp : plusieurs liens à la fois, vidéo ou audio,
+une file visible avec vitesse et temps restant, sous-titres au besoin, interface en anglais et en français.
+
+[![Télécharger](https://img.shields.io/badge/Télécharger-ClipPull.exe-2dd4bf?style=for-the-badge&logo=windows&logoColor=black)](https://github.com/Sd-tech-Sol/ClipPull/releases/latest)
+[![Site web](https://img.shields.io/badge/Site_web-vidéos_%26_guides-60a5fa?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sd-tech-sol.github.io/ClipPull/)
+[![Bande-annonce](https://img.shields.io/badge/Bande--annonce-regarder-0f766e?style=for-the-badge&logo=youtube&logoColor=white)](https://sd-tech-sol.github.io/ClipPull/#videos)
+
+[![Build](https://github.com/Sd-tech-Sol/ClipPull/actions/workflows/build.yml/badge.svg)](https://github.com/Sd-tech-Sol/ClipPull/actions/workflows/build.yml)
+[![Version](https://img.shields.io/github/v/release/Sd-tech-Sol/ClipPull?color=2dd4bf)](https://github.com/Sd-tech-Sol/ClipPull/releases)
+![Windows 10 · 11 x64](https://img.shields.io/badge/Windows-10_·_11_x64-0078d4)
+![.NET · WPF](https://img.shields.io/badge/.NET_10-WPF-512bd4)
+[![Licence : MIT](https://img.shields.io/badge/licence-MIT-2dd4bf.svg)](LICENSE)
+
+<img src="docs/images/download-preview.webp" alt="La vraie fenêtre de ClipPull avec deux vidéos de démo inventées : liens collés, qualité choisie, puis les deux téléchargements terminés" width="100%">
+
+[Site web](https://sd-tech-sol.github.io/ClipPull/) ·
+[Vidéos](https://sd-tech-sol.github.io/ClipPull/#videos) ·
+[Télécharger](#télécharger) ·
+[Sous le capot](#sous-le-capot) ·
+[English](README.md) · **Français**
+
+</div>
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>📋 Plusieurs liens à la fois</b><br>Colle, glisse ou importe une liste .txt; les doublons sont retirés et les liens passent un après l'autre.</td>
+<td width="33%" valign="top"><b>🎞️ Vidéo ou audio</b><br>Auto, meilleure, 1080p, 720p, 480p ou petit fichier, ou l'audio seul en M4A ou MP3.</td>
+<td width="33%" valign="top"><b>📊 Une file lisible</b><br>Progression, vitesse et temps restant par lien; relance ce qui a échoué, retire ce qui est fini.</td>
+</tr>
+<tr>
+<td valign="top"><b>💬 Sous-titres</b><br>Avec le média ou seuls, officiels avant automatiques, dans la langue choisie.</td>
+<td valign="top"><b>🔐 Composants vérifiés</b><br>yt-dlp et FFmpeg viennent des versions officielles et sont vérifiés par SHA-256 avant usage.</td>
+<td valign="top"><b>🏠 Aucune inscription</b><br>Pas de compte, pas de télémétrie, pas de serveur ClipPull. Les réglages restent sur ce PC.</td>
+</tr>
+</table>
+
+**Nouveau ici?** Regarde la [bande-annonce et trois courts guides](https://sd-tech-sol.github.io/ClipPull/#videos) (voix anglaise, sous-titres anglais et français),
+filmés dans la vraie application avec deux vidéos de démo inventées, servies sur cet ordinateur.
+
+---
 
 ClipPull est un téléchargeur média Windows portable construit autour de [yt-dlp](https://github.com/yt-dlp/yt-dlp). Colle un ou plusieurs liens, choisis quelques options simples, clique **Télécharger tout**, puis récupère les fichiers localement. Aucun compte ClipPull, aucune télémétrie et aucun serveur ClipPull ne sont requis.
 
@@ -49,6 +94,27 @@ ClipPull ne réimplémente pas les extracteurs des plateformes. Il fournit une i
 - yt-dlp est lancé avec `--ignore-config` et `--no-plugin-dirs` afin de ne pas charger implicitement des configurations ou plugins externes.
 - Les cookies du navigateur sont facultatifs et désactivés par défaut; ClipPull ne les exporte pas lui-même.
 - L'historique et les réglages propres à ClipPull restent locaux.
+
+## Sous le capot
+
+```mermaid
+flowchart LR
+    L["Tes liens<br/>coller · glisser · .txt"] --> Q["File ClipPull<br/>WPF · MVVM"]
+    Q --> Y["yt-dlp.exe<br/>version officielle, SHA-256 vérifié"]
+    Y --> F["FFmpeg<br/>seulement si une fusion ou un MP3 le demande"]
+    Y --> D["Ton dossier<br/>Téléchargements\\ClipPull par défaut"]
+    F --> D
+    U["GitHub Releases"] -. "vérifié au démarrage, jamais remplacé en silence" .-> Q
+```
+
+| Partie | Ce qu'elle fait | Construite avec |
+|---|---|---|
+| Interface | Liens, options, file, paramètres, anglais et français | .NET 10, WPF, WPF-UI |
+| Moteur | Chaque téléchargement est un processus yt-dlp avec `--ignore-config` et `--no-plugin-dirs`; arguments passés en liste, jamais en chaîne de commande | yt-dlp |
+| Outils média | Fusion et conversion audio, installés au besoin | FFmpeg (versions BtbN) |
+| Mises à jour | yt-dlp et FFmpeg remplacés seulement après vérification SHA-256; ClipPull lui-même ne fait qu'avertir | GitHub Releases |
+| Qualité | 52 tests xUnit : 43 lancés par GitHub Actions sous Windows avant chaque construction, 9 qui demandent de vrais sites média sont exclus de la CI | xUnit, GitHub Actions |
+| Version | Un seul `ClipPull.exe` portable avec son SHA-256 publié | publication en fichier unique |
 
 ## Construire
 
